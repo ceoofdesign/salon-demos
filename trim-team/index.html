@@ -99,7 +99,8 @@
   footer{padding:36px 0 120px;color:var(--color-text-muted);font-size:.875rem;border-top:1px solid var(--color-border)}
   footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 
-  .callbar{position:fixed;left:16px;right:16px;bottom:16px;z-index:5;max-width:480px;margin:0 auto}
+  .callbar{position:fixed;left:16px;right:16px;bottom:16px;z-index:5;max-width:480px;margin:0 auto;transition:opacity .25s,transform .25s}
+  .callbar.off{opacity:0;transform:translateY(12px);pointer-events:none}
   .callbar .btn{width:100%;box-shadow:0 0 0 1px rgba(255,255,255,.15),0 12px 28px rgba(27,30,35,.28)}
 
   
@@ -266,11 +267,13 @@
   </div>
 </footer>
 
-<nav class="callbar" aria-label="Brz kontakt">
+<nav class="callbar off" aria-label="Brz kontakt">
   <a class="btn" href="https://n1391406.alteg.io/"><span class="sr">Zakaži online</span><span class="ru">Записаться онлайн</span></a>
 </nav>
 
 <script>
+  (function(){var cta=document.querySelector('.hero .btn'),bar=document.querySelector('.callbar');if(!cta||!('IntersectionObserver' in window)){bar.classList.remove('off');return}
+    new IntersectionObserver(function(e){bar.classList.toggle('off',e[0].isIntersecting||e[0].boundingClientRect.top>0)}).observe(cta)})();
   try{
     var w=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Belgrade',weekday:'short'}).format(new Date());
     var d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(w);
