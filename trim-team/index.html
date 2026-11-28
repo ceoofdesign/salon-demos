@@ -92,14 +92,14 @@
   .hours{margin:0;padding:0;list-style:none;max-width:420px}
   .hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--color-border);font-variant-numeric:tabular-nums}
   .hours li.today{font-weight:700}
-  .hours li.today span:first-child::after{content:" · danas";color:var(--color-accent)}
-  body[data-lang="ru"] .hours li.today span:first-child::after{content:" · сегодня"}
+  .hours li.today>span:first-child::after{content:" · danas";color:var(--color-accent)}
+  body[data-lang="ru"] .hours li.today>span:first-child::after{content:" · сегодня"}
   .map{width:100%;aspect-ratio:4/3;border:0;border-radius:var(--radius);background:var(--n-100)}
 
   footer{padding:36px 0 120px;color:var(--color-text-muted);font-size:.875rem;border-top:1px solid var(--color-border)}
   footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 
-  .callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:5}
+  .callbar{position:fixed;left:16px;right:16px;bottom:16px;z-index:5;max-width:480px;margin:0 auto}
   .callbar .btn{width:100%;box-shadow:0 0 0 1px rgba(255,255,255,.15),0 12px 28px rgba(27,30,35,.28)}
 
   
@@ -118,10 +118,21 @@
   .svc li .t{min-width:0}
   .deal{color:var(--color-accent);font-weight:600;font-size:.75rem;margin-left:6px}
   .new{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--color-accent-soft);color:var(--color-accent);font:600 .6875rem/1.4 var(--body);text-transform:uppercase;letter-spacing:.04em;vertical-align:2px}
-  .store img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
+  .store img{display:block;width:100%;aspect-ratio:4/3;object-position:50% 30%;object-fit:cover;border-radius:var(--radius);outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
   .store figcaption{margin-top:10px;color:var(--color-text-muted);font-size:.875rem}
 
-  @media (min-width:860px){.svc-cols.three{grid-template-columns:repeat(3,1fr)}}
+
+  @media (min-width:860px){
+    .hero{padding:44px 0 104px}
+    .hero-layout{grid-template-columns:1.1fr .9fr;gap:72px;align-items:center}
+    .svc-cols{grid-template-columns:1fr 1fr}
+    .svc-cols.three{grid-template-columns:repeat(3,1fr)}
+    .gallery{grid-template-columns:repeat(4,1fr);gap:16px}
+    .quotes{grid-template-columns:repeat(3,1fr)}
+    .visit{grid-template-columns:1fr 1.2fr;align-items:start}
+    .callbar{display:none}
+    footer{padding-bottom:36px}
+  }
 </style>
 <script data-goatcounter="https://ceoofdesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
