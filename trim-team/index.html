@@ -140,6 +140,8 @@
   .slides img.on{opacity:1}
   .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
   .thumbs button{display:flex;align-items:center;gap:8px;padding:6px;border:0;border-radius:12px;background:transparent;font:500 .75rem/1.2 var(--body);color:var(--color-text-muted);text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px transparent;transition:background-color 150ms ease}
+  .thumbs button{min-width:0}
+  .thumbs button>span{min-width:0}
   .thumbs button img{flex:none;width:36px;height:36px;border-radius:8px;object-fit:cover}
   .thumbs button[aria-selected="true"]{background:var(--color-bg-raised);color:var(--color-text);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
   .works{display:grid;gap:12px;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -20px;padding-left:20px;padding-right:20px;scrollbar-width:none}
